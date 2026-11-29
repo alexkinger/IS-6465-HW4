@@ -1,0 +1,22 @@
+AI Use — IS 6465 HW4 AirAsia Secure Access and Rewards Redemption
+
+AI tool or tools used:
+- Cursor (Composer / Auto agent)
+
+Prompt or prompts used:
+- Pasted the full HW4 assignment instructions and asked for help completing secure access, role permissions, customer creation, profile, and gift card redemption on top of HW3.
+- Directed the agent to treat the AirAsia Requirements Document as authoritative for table names, columns, relationships, roles, and redeem permissions.
+- Asked to match class patterns from Lab 7 authentication/authorization and the existing HW3 Bootstrap + PDO structure.
+
+How AI supported this work:
+- Compared the HW4 rubric with the AirAsia requirements document and Lab 7 session helpers.
+- Extended schema/seed with USER and REDEMPTION, generated password_hash() values for the required test accounts, and scaffolded login, auth, authorization, cust-add, customer-profile, and redemption pages.
+- Updated README use case traceability, test-report.md, and this AI use file.
+
+One AI suggestion tested, revised, or rejected:
+- Rejected treating Redeem as Customer-only based only on the HW4 permission table. The assignment says the requirements document wins when it conflicts, and the requirements document lists both Customer and Admin for Redeem gift cards. Revised authorization so both roles can redeem, while customer-profile stayed Customer-only.
+
+How authentication, authorization, and redemption were verified:
+- Rebuilt rewards.db from schema.sql and seed.sql and confirmed password_verify() works for bsmith/mysecret and pjones/acrobat while hashes (not plain text) are stored.
+- Used the PHP built-in server and curl with cookie jars to verify login, logout, unauthenticated redirects, Customer 403 on Admin URLs, Admin customer creation, successful redemption with a PDO transaction, and insufficient-points handling with no database change.
+- Confirmed Customer profile uses the session user id only and does not accept another customer id from the URL.

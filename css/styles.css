@@ -1,0 +1,77 @@
+/* AirAsia Rewards — shared custom styles (loaded after Bootstrap) */
+
+body {
+    color: #212529;
+    background-color: #f8f9fa;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #c8102e;
+}
+
+.site-nav .container {
+    max-width: 960px;
+}
+
+.site-brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #c8102e;
+    text-decoration: none;
+}
+
+.site-brand:hover {
+    color: #a00d25;
+}
+
+.site-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.site-links a {
+    color: #495057;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.site-links a:hover {
+    color: #c8102e;
+}
+
+.site-links a.active {
+    color: #c8102e;
+    font-weight: 600;
+}
+
+main.container {
+    max-width: 960px;
+}
+
+.gift-thumb {
+    width: 120px;
+    height: auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .site-nav .container {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .site-links {
+        gap: 1rem;
+    }
+}

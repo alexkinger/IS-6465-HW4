@@ -1,0 +1,39 @@
+-- AirAsia Rewards HW4 schema
+-- Table and column names follow the AirAsia Requirements Document.
+
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS USER (
+    userId INTEGER PRIMARY KEY AUTOINCREMENT,
+    userName VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    firstName VARCHAR(100) NOT NULL,
+    lastName VARCHAR(100) NOT NULL,
+    role VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ACCOUNT (
+    accountId INTEGER PRIMARY KEY AUTOINCREMENT,
+    userId INTEGER NOT NULL,
+    accountType VARCHAR(100) NOT NULL,
+    points INTEGER NOT NULL,
+    FOREIGN KEY (userId) REFERENCES USER(userId)
+);
+
+CREATE TABLE IF NOT EXISTS GIFTCARD (
+    cardId INTEGER PRIMARY KEY AUTOINCREMENT,
+    cardName VARCHAR(100) NOT NULL,
+    cardType VARCHAR(100) NOT NULL,
+    cardValue REAL NOT NULL,
+    points INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS REDEMPTION (
+    redeemId INTEGER PRIMARY KEY AUTOINCREMENT,
+    date VARCHAR(100) NOT NULL,
+    accountId INTEGER NOT NULL,
+    cardId INTEGER NOT NULL,
+    pointsRedeemed INTEGER NOT NULL,
+    FOREIGN KEY (accountId) REFERENCES ACCOUNT(accountId),
+    FOREIGN KEY (cardId) REFERENCES GIFTCARD(cardId)
+);
